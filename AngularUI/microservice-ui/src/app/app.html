@@ -1,0 +1,37 @@
+<h1>Microservice UI App</h1>
+
+<hr>
+
+<h2>Calculator Service</h2>
+
+<input type="number" [(ngModel)]="num1" placeholder="Number 1">
+<input type="number" [(ngModel)]="num2" placeholder="Number 2">
+
+<select [(ngModel)]="operator">
+  <option value="+">+</option>
+  <option value="-">-</option>
+  <option value="*">*</option>
+  <option value="/">/</option>
+</select>
+
+<button (click)="callCalculator()">Calculate</button>
+
+<p *ngIf="calcResult">
+  Result: {{ calcResult.result }}
+</p>
+
+<hr>
+
+<h2>Simple Interest Service</h2>
+
+<input type="number" [(ngModel)]="principal" placeholder="Principal">
+<input type="number" [(ngModel)]="years" placeholder="Years">
+
+<button (click)="callInterestService()">Calculate Interest</button>
+
+<div *ngIf="interestResult">
+  <p>Principal: {{ interestResult.principal }}</p>
+  <p>Rate: {{ interestResult.rateOfInterest }}%</p>
+  <p>Years: {{ interestResult.years }}</p>
+  <p><b>Interest:</b> {{ interestResult.simpleInterest }}</p>
+</div>
